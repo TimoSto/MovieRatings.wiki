@@ -4,7 +4,7 @@
 - PowerBI mit MySQL-Datenbank verbunden
 - Erste Entwürfe des Dashboards auf Grundlage der Daten in PowerBI gemacht
 ## TODO's
-- Datenbank-Anbindung vervollständigen
+- Datenbank-Anbindung vervollständigen/weiter testen
 - Einbindung im PowerBI
 - Aktualisieren ERD
 - Visuelle Entwürfe
