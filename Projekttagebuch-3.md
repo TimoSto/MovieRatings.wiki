@@ -5,7 +5,7 @@
 - Erste Entwürfe des Dashboards auf Grundlage der Daten in PowerBI gemacht
 ## TODO's
 - Datenbank-Anbindung vervollständigen/weiter testen
-- Einbindung im PowerBI
+- Einbindung an PowerBI
 - Aktualisieren ERD
 - Visuelle Entwürfe
 - Zusammenhänge bewerten
