@@ -7,3 +7,7 @@
 * Fallzahlen in Corona mit der Menge abgegebener Bewertungen in Bezug setzen (Fragestellung ob man mehr Filme und Serien guckt wenn die Fallzahlen steigen/ hoch sind)
 
 * Beachten dass wir bezüglich der Bewertung nicht alleine die durchschnittliche Bewertung nehmen, sondern auch die Anzahl der Bewertungen mit einbeziehen (vielleicht würde simple Multiplikation an dieser Stelle bereits reichen)
+
+* Durchschnittliche Laufzeit und durchschnittlicher Gewinn der Filme nach Alter (Wochen-Selektion wird außer acht gelassen)
+
+* Durchschnittliche Episodenzahl/Staffelzahl der Serien nach Alter (Woche außer Acht)
