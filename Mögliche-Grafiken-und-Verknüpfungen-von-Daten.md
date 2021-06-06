@@ -11,3 +11,5 @@
 * Durchschnittliche Laufzeit und durchschnittlicher Gewinn der Filme nach Alter (Wochen-Selektion wird außer acht gelassen)
 
 * Durchschnittliche Episodenzahl/Staffelzahl der Serien nach Alter (Woche außer Acht)
+
+Allgemein können wir alle Daten, die wir nirgendswo anders unterkriegen irgendwie in Timeline verpacken
