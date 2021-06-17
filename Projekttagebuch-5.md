@@ -1,11 +1,9 @@
 # 27.05.2021
 ## Erledigt
-- Installation PowerBI
-- PowerBI mit MySQL-Datenbank verbunden
-- Erste Entwürfe des Dashboards auf Grundlage der Daten in PowerBI gemacht
+- Ursprüngliche Vorgehensweise(n) verworfen
+- Einzelne Reiter (Themen) in Teamarbeit angegangen und erste Ideen gesammelt
+- Reiter Overview (Beliebteste Filme/ Serien) fertig gestellt
+- Reiter Genre (meistgeschaut) für Serien und Filme aufbereitet
+- Reiter Location mit Karte als Schaubild versehen und Bearbeitung abgeschlossen
 ## TODO's
-- Datenbank-Anbindung vervollständigen/weiter testen
-- Einbindung an PowerBI
-- Aktualisieren ERD
-- Visuelle Entwürfe
-- Zusammenhänge bewerten
+- Dashboard weitestgehend fertigstellen
