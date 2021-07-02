@@ -12,6 +12,7 @@ Hierbei werden an der Produktion beteiligte Personen, also Schauspieler, aber au
 Bezogen auf das Datum der Veröffentlichung, welches beliebig zurückreichen kann.
 ### Anbieter
 Die Plattform auf welcher der Film bzw. die Serie verfügbar ist.
+Streamingprovider für Filmtrends zeigt die Anzahl der verfügbaren Filme aus den Trends nach Anbieter.
 ### Zeitverlauf
 Die Entwicklung der Kennzahlen für Filme und Serien im Bezug auf die Entwicklung über die letzten Wochen.
 Entwicklung der Gesamt-Corona-Zahlen (**aggregierte** Anzahl von Genesenen und Fällen)
