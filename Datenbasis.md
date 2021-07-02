@@ -14,6 +14,7 @@ Bezogen auf das Datum der Veröffentlichung, welches beliebig zurückreichen kan
 Die Plattform auf welcher der Film bzw. die Serie verfügbar ist.
 ### Zeitverlauf
 Die Entwicklung der Kennzahlen für Filme und Serien im Bezug auf die Entwicklung über die letzten Wochen.
+Entwicklung der Gesamt-Corona-Zahlen (**aggregierte** Anzahl von Genesenen und Fällen)
 
 
 ## Daten zu den Corona-Kennzahlen
