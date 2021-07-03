@@ -66,8 +66,8 @@ Genauere Infos zu einer Person: `https://api.themoviedb.org/3/person/54693?api_k
 
 Analog dazu können die Daten zu den Serien-Trends und den beliebten Personen abgerufen werden:  
 
-Serien-Trends: `https://api.themoviedb.org/3/trending/series/week?api_key=<API_KEY>`  
-Beliebte Personen: `https://api.themoviedb.org/3/trending/person/week?api_key=<API_KEY>`
+Serien-Trends: `https://api.themoviedb.org/3/trending/series/week?api_key=<API-KEY>`  
+Beliebte Personen: `https://api.themoviedb.org/3/trending/person/week?api_key=<API-KEY>`
 <a name="Datenbank"/>
 
 ### Datenbank
