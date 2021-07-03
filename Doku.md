@@ -1,0 +1,64 @@
+# Datenquellen
+## Covid-Zahlen
+Die Corona-Zahlen für Deutschland (kommulierte Fälle, Genesene und Totdesfälle) wurden von der Open-API [https://covid19-germany.appspot.com/](https://covid19-germany.appspot.com/) bezogen. Unter der URL [https://covid19-germany.appspot.com/now](https://covid19-germany.appspot.com/now) hat diese API ein JSON-Objekt ausgeliefert, welches die für diese Anwendung relevanten Zahlen enthielt:
+```json
+{
+  "current_totals": {
+    "cases": 3689424,
+    "deaths": 89140,
+    "recovered": 3486603,
+    "tested": "unknown"
+  },
+  ...
+}
+```
+Diese API ist mittlerweile leider nicht mehr verfügbar. Als Alternative kann nun das Programm DBHandler.exe im out-Verzeichnis verwendet werden:   
+`DBHandler --covid week=25 cases=1234567 deaths=9876 recovered=654321`
+## Film- und Serien-Trends
+Die Daten im Bezug auf die Trends der Film- und Serienbranche werden von *TheMovieDatabase (TMDb)* gezogen. Diese Datenbank ist über einen API-Key zugänglich, welchen sich jeder Account-Inhaber erstellen lassen kann. Über eine REST-Schnittstelle kann dann der gewünschte Datensatz aus der durchaus umfangreichen Datenbasis abgerufen werden. Ein entsprechender HTTPS-Request für die beliebtesten 20 Filme der Woche sieht dann wie folgt aus:
+
+`https://api.themoviedb.org/3/movie/popular?api_key=<API-KEY>`
+
+Die Response enthält dann ein JSON-Objekt folgender Art:
+```json
+{
+ "page": 1,
+ "results":[
+  {
+   "backdrop_path": "/wwFBRyekDcKXJwP0mImRJjAnudL.jpg",
+   "genre_ids":[27],
+   "id": 632357,
+   "original_language": "en",
+   "overview": "Alice, a young hearing-impaired girl...",
+   "popularity": 6600.217,
+   "poster_path": "/6wxfWZxQcuv2QgxIQKj0eYTdKTv.jpg",
+   "release_date": "2021-03-31",
+   "title": "The Unholy",
+   "vote_average": 7.1,
+   "vote_count": 668,
+   ...
+  },
+  ...
+ ]
+}
+```
+Da dieses Objekt-Array noch nicht alle relevanten Informationen enthält, müssen die genaueren Informationen zu den Filmen und den zugehörigen Datensätzen (z.B. Besetzung, Produktionsländer, ...) noch einzeln abgerufen werden. Dazu kann wieder die REST-Schnittstelle der API verwendet werden:
+
+Genauere Infos zu einem Film: `https://api.themoviedb.org/3/movie/11?api_key=<API-KEY>`  
+Credits für einen Film: `https://api.themoviedb.org/3/movie/11/credits?api_key=<API-KEY>`  
+Genauere Infos zu einer Person: `https://api.themoviedb.org/3/person/54693?api_key=<API-KEY>`  
+... 
+
+Analog dazu können die Daten zu den Serien-Trends und den beliebten Personen abgerufen werden:  
+
+Serien-Trends: `https://api.themoviedb.org/3/trending/series/week?api_key=<API_KEY>`  
+Beliebte Personen: `https://api.themoviedb.org/3/trending/person/week?api_key=<API_KEY>`
+
+## Datenbank
+Die APIs liefern immer nur die aktuellen Zahlen und Werte. Deshalb musste über den Projektzeitraum eine Datenbank aufgebaut werden, aus welcher die Daten ins PowerBI-Dashboard geladen werden können. Aus dem einfachen Grund, dass alle Projektmitglieder in der Berufsschule schon Erfahrungen damit gesammelt haben, wurde sich für eine MySQL-Datenbank entschieden. Die entworfene und verwendete Datenbank entspricht folgendem ERD:
+
+
+## Transformation der Daten
+Dieses JSON-Objekt wurde über das CMD-Programm `SaveTrendsOfWeek.exe` im out-Verzeichnis ausgelesen und dann in eine MySQL-Datenbank geschrieben. Dazu später mehr.
+
+Leider ist diese API nicht mehr verfügbar. Deshalb wurde ein weiteres Programm geschrieben, mit welchem man die Covid-Zahlen in eine MySQL-Datenbank schreiben kann. Im Out-Verzeichnis liegt ebenfalls
