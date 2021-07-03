@@ -80,7 +80,7 @@ Die Datenbank kann lokal aufgesetzt werden, indem die Skripte `database/STARTUP_
 
 ### Transformation der Daten
 Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm `SaveTrendsOfWeek.exe` im out-Verzeichnis. Dieses Programm wurde in Golang entwickelt, der Quellcode ist im Ordner `SaveTrendsToDB` zu finden. Die Prozesse lassen sich folgendermaßen beschrieben:
-1. Verbindung zur Datenbank herstellen (Die Zugangsinformationen werden auf der `config.json` ausgelesen)
+1. Verbindung zur Datenbank herstellen (Die Zugangsinformationen werden aus der `config.json` ausgelesen)
 2. Covid-Zahlen von API laden
 3. Covid-Tabelle in Datenbank erweitern oder den bestehenden Datensatz aktualisieren
 4. Film-Trends von API laden
