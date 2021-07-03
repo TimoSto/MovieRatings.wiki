@@ -68,9 +68,18 @@ Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm
 4. Film-Trends von API laden
 5. Genauere Informationen zu den Filmen und den beteildigten Personen abrufen
 6. Tabellen ergänzen oder aktualisieren (z.B. Movies, Genre, Country, Personen)
-7. Zwischen-Tabellen ergänzen oder aktualisieren (z.B. Movie-Genre)
+7. Zwischen-Tabellen ergänzen oder aktualisieren (z.B. Movie-Genre, Movie-Credits)
 8. Movie-Trends-Tabelle ergänzen oder aktualisieren
+9. Serien-Trends von API laden
+10. Genauere Informationen zu den Serien und den beteildigten Personen abrufen
+11. Tabellen ergänzen oder aktualisieren (z.B. Series, Genre, Country, Personen)
+12. Zwischen-Tabellen ergänzen oder aktualisieren (z.B. Series-Genre, Series-Credits)
+13. Series-Trends-Tabelle ergänzen oder aktualisieren
+14. Personen-Trends von API laden
+15. Personen-Tabelle ergänzen
+16. Datenbank-Verbindung schließen
 
-Dieses JSON-Objekt wurde über das CMD-Programm `SaveTrendsOfWeek.exe` im out-Verzeichnis ausgelesen und dann in eine MySQL-Datenbank geschrieben. Dazu später mehr.
+In Golang können die Daten von der API-Struktur leicht in die MySQL-Strukturen überführt werden. Für den Fall, dass jemand an den Prozessen genauer interessiert ist, wurde der Quellcode in `saveTrendsToDB` an den wichtigen Stellen mit beschreibenden Kommentaren versehen.
 
-Leider ist diese API nicht mehr verfügbar. Deshalb wurde ein weiteres Programm geschrieben, mit welchem man die Covid-Zahlen in eine MySQL-Datenbank schreiben kann. Im Out-Verzeichnis liegt ebenfalls
+Dieses Programm aktualisiert natürlich nur die Datenbank, die auf dem ausführenden Rechner läuft. Um trotzdem für alle Projektmitglieder einen gleichen Stand sicherzustellen, loggt `SaveTrendsOfWeek.exe` alle SQL-Befehle, welche es gegen die Datenbank ausführt, in der Daten `database/FILLDB.sql`. Das bedeutet, wenn man die Datenbank neu aufsetzt und dieses Skript ausführt, hat man wieder denselben Datenbestand, wie zuvor.  
+Damit hat sich über den Projektverlauf aber ein Problem ergeben: Die Datenbank ist sehr schnell gewachsen und die `FILLDB.sql` beinhaltet viele redundante Befehlsaufrufe (INSERT und in den folgenden Wochen kamen viele UPDATES). Die Datei hatte schon um die 15.000 Zeilen und diese alle auszuführen hat sehr viel Zeit in Anspruch genommen. Deshalb wurde ein weiteres Programm in Golang geschieben, welches dieses Problem zumindest verringert. Über die Kommandozeile im out-Verzeichnis kann über den Befehl `DBHandler.exe --convert` der aktuelle Datenbank-Zustand in eine saubere SQL-Datei überführt werden (nur INSERTS). Was dabei passiert, ist eigentlich nur, dass sämtliche Spalten aus den Tabellen nach und nach ins PRogramm geladen und von diesem in SQL-INSERT-Statements überführt werden. Dabei musste natürlich darauf geachtet werden, dass die referenzielle Integrität nicht verletzt wird (z.B.: MovieGenre-Tabelle kann nicht vor der Movies-Tabelle gefüllt werden). Dieses Programm wird seit dem Ausfall der Covid-API auch für die Hinterlegung der Covid-Zahlen verwendet (s.o.).
