@@ -102,3 +102,27 @@ Dieses Programm aktualisiert natürlich nur die Datenbank, die auf dem ausführe
 Damit hat sich über den Projektverlauf aber ein Problem ergeben: Die Datenbank ist sehr schnell gewachsen und die `FILLDB.sql` beinhaltet viele redundante Befehlsaufrufe (INSERT und in den folgenden Wochen kamen viele UPDATES). Die Datei hatte schon um die 15.000 Zeilen und diese alle auszuführen hat sehr viel Zeit in Anspruch genommen. Deshalb wurde ein weiteres Programm in Golang geschieben, welches dieses Problem zumindest verringert. Über die Kommandozeile im out-Verzeichnis kann über den Befehl `DBHandler.exe --convert` der aktuelle Datenbank-Zustand in eine saubere SQL-Datei überführt werden (nur INSERTS). Diese Datei (`database/rebuild.sql`) hat zum aktuellen Zeitpunkt nur etwa halb so viele Befehlsaufrufe, wie `FillDB.sql`.  
 
 Was dabei passiert, ist eigentlich nur, dass sämtliche Spalten aus den Tabellen nach und nach ins Programm geladen und von diesem in SQL-INSERT-Statements überführt werden. Dabei musste natürlich darauf geachtet werden, dass die referenzielle Integrität nicht verletzt wird (z.B.: MovieGenre-Tabelle kann nicht vor der Movies-Tabelle gefüllt werden). Dieses Programm wird seit dem Ausfall der Covid-API auch für die Hinterlegung der Covid-Zahlen verwendet (s.o.).
+<a name="DashboardDaten"/>
+
+## Überführung der Daten in ein Dashboard
+Für das Dashboards zur Visualisierung all dieser Daten wurde/wird PowerBI verwendet. Dies unterstützt nativ eine MySQL-Datenbank als Datenquelle. Aufgrund der Komplexität der Datenbank und der vielen verschiedenen Zusammenhänge der Datensätze wurde nicht einfach die gesamte Datenbank ins PowerBI geladen, sondern es wurden spezielle Abfragen für jedes Visual ausgearbeitet, deren Ergebnistabellen dann in der .pbix-Datei gespeichert wurden. Die Abfrage für die Geschlechterverteilung beim beliebtesten Film der jeweiligen Woche sieht z.B. folgendermaßen aus:
+```sql
+select mwp.weekNr, mwp.popularity, m.title, p.gender, count(*), 
+case p.gender
+when 1 then 'weiblich'
+when 2 then 'männlich'
+when 3 then 'divers'
+when 0 then 'unbekannt'
+end as geschlecht
+from movieweekpopularity as mwp
+inner join movies as m on m.id=mwp.movieId
+inner join moviecredits as mc on mc.movieId=mwp.movieId
+inner join personen as p on p.id = mc.personId
+where mwp.popularity = (select mwp2.popularity from movieweekpopularity as mwp2
+where mwp2.weekNr = mwp.weekNr
+order by mwp2.popularity desc limit 0,1)
+group by weekNr, p.gender
+order by weekNr, p.gender
+```
+Das erstellte Dashboard soll immer nur die Daten zu der Woche anzeigen, die in der Sidebar ausgewählt ist. Die Auswahl-Liste in der Sidebar wird über eine Abfrage, nennen wir sie mal `covid`, befüllt. Damit die anderen Diagramme und Visuals auch nur die Daten mit dieser Wochennummer anzeigen, muss zum einen ein globaler Filter für die aktuell ausgewählte Kalenderwoche angelegt werden. Zum anderen muss man PowerBI auch mitteilen, dass das weekNr-Attribut der jeweiligen Abfrage mit den weekNr-Attribut der `covid`-Abfrage korrespondiert.
+
