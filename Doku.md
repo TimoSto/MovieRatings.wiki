@@ -5,6 +5,7 @@
   * [Film- und Serientrends](#TMDb)  
   * [Datenbank](#Datenbank)  
   * [Transformation der Daten](#Programm)  
+    * [Bauen der Anwendung](#Build)
 * [Überführung der Daten in ein Dashboard](#DashboardDaten) 
 * [Designentscheidungen](#Design) 
 <a name="Datenquellen"/>
@@ -145,6 +146,16 @@ Dieses Programm aktualisiert natürlich nur die Datenbank, die auf dem ausführe
 Damit hat sich über den Projektverlauf aber ein Problem ergeben: Die Datenbank ist sehr schnell gewachsen und die `FILLDB.sql` beinhaltet viele redundante Befehlsaufrufe (INSERT und in den folgenden Wochen kamen viele UPDATES). Die Datei hatte schon um die 15.000 Zeilen und diese alle auszuführen hat sehr viel Zeit in Anspruch genommen. Deshalb wurde ein weiteres Programm in Golang geschieben, welches dieses Problem zumindest verringert. Über die Kommandozeile im out-Verzeichnis kann über den Befehl `DBHandler.exe --convert` der aktuelle Datenbank-Zustand in eine saubere SQL-Datei überführt werden (nur INSERTS). Diese Datei (`database/rebuild.sql`) hat zum aktuellen Zeitpunkt nur etwa halb so viele Befehlsaufrufe, wie `FillDB.sql`.  
 
 Was dabei passiert, ist eigentlich nur, dass sämtliche Spalten aus den Tabellen nach und nach ins Programm geladen und von diesem in SQL-INSERT-Statements überführt werden. Dabei musste natürlich darauf geachtet werden, dass die referenzielle Integrität nicht verletzt wird (z.B.: MovieGenre-Tabelle kann nicht vor der Movies-Tabelle gefüllt werden). Dieses Programm wird seit dem Ausfall der Covid-API auch für die Hinterlegung der Covid-Zahlen verwendet (s.o.).
+<a name="Build"/>
+
+### Bauen der Anwendungen
+Für das Bauen der Anwendungen benötigt man eine installierte Golang-Version (am besten v1.16). Alternativ kann auch die `build.bat` verwendet werden, um die beiden Programme zu kompilieren. Was diese macht, ist im Prinzip ganz einfach:
+1. Baut ein Docker-Image, in welchem bereits die gebauten EXE-Dateien liegen
+2. Startet einen dummy-Container aus diesem Image
+3. Kopiert die Dateien aus dem Container auf die lokale Festplatte (ins out-Verzeichnis)
+4. Stoppt und löscht den dummy-Container
+Dies ist aber nur relevant, sobald Änderungen an dem Quellcode in `SaveTrendsToDB` vorgenommen wurden.
+
 <a name="DashboardDaten"/>
 
 ## Überführung der Daten in ein Dashboard
