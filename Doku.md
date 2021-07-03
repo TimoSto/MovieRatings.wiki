@@ -1,5 +1,16 @@
-# Datenquellen
-## Covid-Zahlen
+# Dokumentation des Media-Entertainment-Dashboards
+## Inhalt
+* [Datenquellen](#Datenquellen)  
+  * [Covid-Zahlen](#Covid)  
+  * [Film- und Serientrends](#TMDb)  
+  * [Datenbank](#Datenbank)  
+  * [Transformation der Daten](#Programm)  
+<a name="Datenquellen"/>
+
+## Datenquellen
+<a name="Covid"/>
+
+### Covid-Zahlen
 Die Corona-Zahlen für Deutschland (kommulierte Fälle, Genesene und Totdesfälle) wurden von der Open-API [https://covid19-germany.appspot.com/](https://covid19-germany.appspot.com/) bezogen. Unter der URL [https://covid19-germany.appspot.com/now](https://covid19-germany.appspot.com/now) hat diese API ein JSON-Objekt ausgeliefert, welches die für diese Anwendung relevanten Zahlen enthielt:
 ```json
 {
@@ -14,7 +25,9 @@ Die Corona-Zahlen für Deutschland (kommulierte Fälle, Genesene und Totdesfäll
 ```
 Diese API ist mittlerweile leider nicht mehr verfügbar. Als Alternative kann nun das Programm DBHandler.exe im out-Verzeichnis verwendet werden:   
 `DBHandler --covid week=25 cases=1234567 deaths=9876 recovered=654321`
-## Film- und Serien-Trends
+<a name="TMDb"/>
+
+### Film- und Serien-Trends
 Die Daten im Bezug auf die Trends der Film- und Serienbranche werden von *TheMovieDatabase (TMDb)* gezogen. Diese Datenbank ist über einen API-Key zugänglich, welchen sich jeder Account-Inhaber erstellen lassen kann. Über eine REST-Schnittstelle kann dann der gewünschte Datensatz aus der durchaus umfangreichen Datenbasis abgerufen werden. Ein entsprechender HTTPS-Request für die beliebtesten 20 Filme der Woche sieht dann wie folgt aus:
 
 `https://api.themoviedb.org/3/movie/popular?api_key=<API-KEY>`
@@ -53,14 +66,17 @@ Analog dazu können die Daten zu den Serien-Trends und den beliebten Personen ab
 
 Serien-Trends: `https://api.themoviedb.org/3/trending/series/week?api_key=<API_KEY>`  
 Beliebte Personen: `https://api.themoviedb.org/3/trending/person/week?api_key=<API_KEY>`
+<a name="Datenbank"/>
 
-## Datenbank
+### Datenbank
 Die APIs liefern immer nur die aktuellen Zahlen und Werte. Deshalb musste über den Projektzeitraum eine Datenbank aufgebaut werden, aus welcher die Daten ins PowerBI-Dashboard geladen werden können. Aus dem einfachen Grund, dass alle Projektmitglieder in der Berufsschule schon Erfahrungen damit gesammelt haben, wurde sich für eine MySQL-Datenbank entschieden. Die entworfene und verwendete Datenbank entspricht folgendem ERD:
 ![](https://github.com/TimoSto/MovieRatings/blob/main/database/erd.png)
 
 Die Datenbank kann lokal aufgesetzt werden, indem die Skripte `database/STARTUP_DB.sql` und `database/CREATE_DB.sql` z.B. im Kontext einer MySQL-Workbench ausgeführt werden.
 
-## Transformation der Daten
+<a name="Programm"/>
+
+### Transformation der Daten
 Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm `SaveTrendsOfWeek.exe` im out-Verzeichnis. Dieses Programm wurde in Golang entwickelt, der Quellcode ist im Ordner `SaveTrendsToDB` zu finden. Die Prozesse lassen sich folgendermaßen beschrieben:
 1. Verbindung zur Datenbank herstellen (Die Zugangsinformationen werden auf der `config.json` ausgelesen)
 2. Covid-Zahlen von API laden
@@ -82,4 +98,7 @@ Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm
 In Golang können die Daten von der API-Struktur leicht in die MySQL-Strukturen überführt werden. Für den Fall, dass jemand an den Prozessen genauer interessiert ist, wurde der Quellcode in `saveTrendsToDB` an den wichtigen Stellen mit beschreibenden Kommentaren versehen.
 
 Dieses Programm aktualisiert natürlich nur die Datenbank, die auf dem ausführenden Rechner läuft. Um trotzdem für alle Projektmitglieder einen gleichen Stand sicherzustellen, loggt `SaveTrendsOfWeek.exe` alle SQL-Befehle, welche es gegen die Datenbank ausführt, in der Daten `database/FILLDB.sql`. Das bedeutet, wenn man die Datenbank neu aufsetzt und dieses Skript ausführt, hat man wieder denselben Datenbestand, wie zuvor.  
-Damit hat sich über den Projektverlauf aber ein Problem ergeben: Die Datenbank ist sehr schnell gewachsen und die `FILLDB.sql` beinhaltet viele redundante Befehlsaufrufe (INSERT und in den folgenden Wochen kamen viele UPDATES). Die Datei hatte schon um die 15.000 Zeilen und diese alle auszuführen hat sehr viel Zeit in Anspruch genommen. Deshalb wurde ein weiteres Programm in Golang geschieben, welches dieses Problem zumindest verringert. Über die Kommandozeile im out-Verzeichnis kann über den Befehl `DBHandler.exe --convert` der aktuelle Datenbank-Zustand in eine saubere SQL-Datei überführt werden (nur INSERTS). Was dabei passiert, ist eigentlich nur, dass sämtliche Spalten aus den Tabellen nach und nach ins PRogramm geladen und von diesem in SQL-INSERT-Statements überführt werden. Dabei musste natürlich darauf geachtet werden, dass die referenzielle Integrität nicht verletzt wird (z.B.: MovieGenre-Tabelle kann nicht vor der Movies-Tabelle gefüllt werden). Dieses Programm wird seit dem Ausfall der Covid-API auch für die Hinterlegung der Covid-Zahlen verwendet (s.o.).
+
+Damit hat sich über den Projektverlauf aber ein Problem ergeben: Die Datenbank ist sehr schnell gewachsen und die `FILLDB.sql` beinhaltet viele redundante Befehlsaufrufe (INSERT und in den folgenden Wochen kamen viele UPDATES). Die Datei hatte schon um die 15.000 Zeilen und diese alle auszuführen hat sehr viel Zeit in Anspruch genommen. Deshalb wurde ein weiteres Programm in Golang geschieben, welches dieses Problem zumindest verringert. Über die Kommandozeile im out-Verzeichnis kann über den Befehl `DBHandler.exe --convert` der aktuelle Datenbank-Zustand in eine saubere SQL-Datei überführt werden (nur INSERTS). Diese Datei (`database/rebuild.sql`) hat zum aktuellen Zeitpunkt nur etwa halb so viele Befehlsaufrufe, wie `FillDB.sql`.  
+
+Was dabei passiert, ist eigentlich nur, dass sämtliche Spalten aus den Tabellen nach und nach ins Programm geladen und von diesem in SQL-INSERT-Statements überführt werden. Dabei musste natürlich darauf geachtet werden, dass die referenzielle Integrität nicht verletzt wird (z.B.: MovieGenre-Tabelle kann nicht vor der Movies-Tabelle gefüllt werden). Dieses Programm wird seit dem Ausfall der Covid-API auch für die Hinterlegung der Covid-Zahlen verwendet (s.o.).
