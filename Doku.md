@@ -171,3 +171,4 @@ Das erstellte Dashboard soll immer nur die Daten zu der Woche anzeigen, die in d
 <a name="Design"/>
 
 ## Design-Entscheidungen
+Beim Design des Dashboards wurde sich in gewissem Maße an gängigen Standards der Webentwicklung orientiert, auch wenn diese natürlich nicht 1:1 auf PowerBI übertragen werden können. Die persistente Tab-Bar sowie die Sidebar geben einen guten Überblick darüber, wo man sich gerade befindet und welche Information die angezeigten Daten enthalten.
