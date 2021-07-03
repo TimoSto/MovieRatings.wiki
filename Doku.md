@@ -58,7 +58,19 @@ Beliebte Personen: `https://api.themoviedb.org/3/trending/person/week?api_key=<A
 Die APIs liefern immer nur die aktuellen Zahlen und Werte. Deshalb musste über den Projektzeitraum eine Datenbank aufgebaut werden, aus welcher die Daten ins PowerBI-Dashboard geladen werden können. Aus dem einfachen Grund, dass alle Projektmitglieder in der Berufsschule schon Erfahrungen damit gesammelt haben, wurde sich für eine MySQL-Datenbank entschieden. Die entworfene und verwendete Datenbank entspricht folgendem ERD:
 ![](https://github.com/TimoSto/MovieRatings/blob/main/database/erd.png)
 
+Die Datenbank kann lokal aufgesetzt werden, indem die Skripte `database/STARTUP_DB.sql` und `database/CREATE_DB.sql` z.B. im Kontext einer MySQL-Workbench ausgeführt werden.
+
 ## Transformation der Daten
+Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm `SaveTrendsOfWeek.exe` im out-Verzeichnis. Dieses Programm wurde in Golang entwickelt, der Quellcode ist im Ordner `SaveTrendsToDB` zu finden. Die Prozesse lassen sich folgendermaßen beschrieben:
+1. Verbindung zur Datenbank herstellen (Die Zugangsinformationen werden auf der `config.json` ausgelesen)
+2. Covid-Zahlen von API laden
+3. Covid-Tabelle in Datenbank erweitern oder den bestehenden Datensatz aktualisieren
+4. Film-Trends von API laden
+5. Genauere Informationen zu den Filmen und den beteildigten Personen abrufen
+6. Tabellen ergänzen oder aktualisieren (z.B. Movies, Genre, Country, Personen)
+7. Zwischen-Tabellen ergänzen oder aktualisieren (z.B. Movie-Genre)
+8. Movie-Trends-Tabelle ergänzen oder aktualisieren
+
 Dieses JSON-Objekt wurde über das CMD-Programm `SaveTrendsOfWeek.exe` im out-Verzeichnis ausgelesen und dann in eine MySQL-Datenbank geschrieben. Dazu später mehr.
 
 Leider ist diese API nicht mehr verfügbar. Deshalb wurde ein weiteres Programm geschrieben, mit welchem man die Covid-Zahlen in eine MySQL-Datenbank schreiben kann. Im Out-Verzeichnis liegt ebenfalls
