@@ -5,6 +5,8 @@
   * [Film- und Serientrends](#TMDb)  
   * [Datenbank](#Datenbank)  
   * [Transformation der Daten](#Programm)  
+* [Überführung der Daten in ein Dashboard](#DashboardDaten) 
+* [Designentscheidungen](#Design) 
 <a name="Datenquellen"/>
 
 ## Datenquellen
@@ -95,6 +97,47 @@ Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm
 15. Personen-Tabelle ergänzen
 16. Datenbank-Verbindung schließen
 
+Die Daten aus der API können komfortabel über den Standard-JSON-Parser von Golang ausgelesen werden. Eine resultierende Daten-Struktur ist z.B. folgende:
+```go
+type Movie struct {
+	ID                   int       `json:id`
+	Title                string    `json:title`
+	Overview             string    `json:overview`
+	Popularity           float64   `json:popularity`
+	Revenue              float64   `json:revenue`
+	Poster_Path          string    `json:poster_path`
+	Release_Date         string    `json:release_date`
+	Vote_Average         float64   `json:vote_average`
+	Vote_Count           float64   `json:vote_count`
+	Genres               []Genre   `json:genres`
+	Runtime              int       `json:runtime`
+	Tagline              string    `json:tagline`
+	Production_countries []Country `json:production_countires`
+	Cast                 []PersonJob
+	Crew                 []PersonJob
+	WatchProviders       ProviderResultSetDE
+}
+```
+Die Typen `Genre`, `Country`, `PersonJob` und `ProviderResultSetDE` sind dabei ähnlich aufgebaute eigens definierte Strukturen. Die Attribute `Cast`, `Crew`und `WatchProviders` haben keinen JSON-Bezeichner, da diese nicht direkt aus dem API-Movie-Objekt kommen, sondern von separaten Abfragen, und dann im Nachhinein befüllt werden.
+
+Für die Interaktion mit einer MySQL-Datenbank benötigt Golang spezielle Datentypen, welche einen nicht vorhandenen Wert (NULL-Wert) händeln können. Deshalb müssen separate MySQL-Strukturen definiert werden:
+```go
+type Movie struct {
+	ID          int             `json:id`
+	Title       sql.NullString  `json:title`
+	Overview    sql.NullString  `json:overview`
+	Popularity  sql.NullFloat64 `json:popularity`
+	Revenue     sql.NullString  `json:revenue`
+	PosterPath  sql.NullString  `json:posterPath`
+	ReleaseDate sql.NullString  `json:release_date`
+	VoteAVG     sql.NullFloat64 `json:voteAvg`
+	VoteCount   sql.NullInt64   `json:VoteCount`
+	Runtime     sql.NullInt64   `json:runtime`
+	Tagline     sql.NullString  `json:tagline`
+}
+```
+Die `id` ist ein normaler Integer, da dieser Wert der Primärschlüssel der Movies-Tabelle ist und dementsprechend nicht NULL sein kann.  
+
 In Golang können die Daten von der API-Struktur leicht in die MySQL-Strukturen überführt werden. Für den Fall, dass jemand an den Prozessen genauer interessiert ist, wurde der Quellcode in `saveTrendsToDB` an den wichtigen Stellen mit beschreibenden Kommentaren versehen.
 
 Dieses Programm aktualisiert natürlich nur die Datenbank, die auf dem ausführenden Rechner läuft. Um trotzdem für alle Projektmitglieder einen gleichen Stand sicherzustellen, loggt `SaveTrendsOfWeek.exe` alle SQL-Befehle, welche es gegen die Datenbank ausführt, in der Daten `database/FILLDB.sql`. Das bedeutet, wenn man die Datenbank neu aufsetzt und dieses Skript ausführt, hat man wieder denselben Datenbestand, wie zuvor.  
@@ -125,4 +168,6 @@ group by weekNr, p.gender
 order by weekNr, p.gender
 ```
 Das erstellte Dashboard soll immer nur die Daten zu der Woche anzeigen, die in der Sidebar ausgewählt ist. Die Auswahl-Liste in der Sidebar wird über eine Abfrage, nennen wir sie mal `covid`, befüllt. Damit die anderen Diagramme und Visuals auch nur die Daten mit dieser Wochennummer anzeigen, muss zum einen ein globaler Filter für die aktuell ausgewählte Kalenderwoche angelegt werden. Zum anderen muss man PowerBI auch mitteilen, dass das weekNr-Attribut der jeweiligen Abfrage mit den weekNr-Attribut der `covid`-Abfrage korrespondiert.
+<a name="Design"/>
 
+## Design-Entscheidungen
