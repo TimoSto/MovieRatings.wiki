@@ -118,7 +118,7 @@ type Movie struct {
 	WatchProviders       ProviderResultSetDE
 }
 ```
-Die Typen `Genre`, `Country`, `PersonJob` und `ProviderResultSetDE` sind dabei ähnlich aufgebaute eigens definierte Strukturen. Die Attribute `Cast`, `Crew`und `WatchProviders` haben keinen JSON-Bezeichner, da diese nicht direkt aus dem API-Movie-Objekt kommen, sondern mit separaten API-Requests, und dann im Nachhinein befüllt werden.
+Die Typen `Genre`, `Country`, `PersonJob` und `ProviderResultSetDE` sind dabei ähnlich aufgebaute eigens definierte Strukturen. Die Attribute `Cast`, `Crew`und `WatchProviders` haben keinen JSON-Bezeichner, da diese nicht direkt aus dem API-Movie-Objekt kommen, sondern aus separaten API-Requests, und dann im Nachhinein befüllt werden.
 
 Für die Interaktion mit einer MySQL-Datenbank benötigt Golang spezielle Datentypen, welche einen nicht vorhandenen Wert (NULL-Wert) händeln können. Deshalb müssen separate MySQL-Strukturen definiert werden:
 ```go
