@@ -96,7 +96,8 @@ Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm
 13. Series-Trends-Tabelle ergänzen oder aktualisieren
 14. Personen-Trends von API laden
 15. Personen-Tabelle ergänzen
-16. Datenbank-Verbindung schließen
+16. Personen-Trends-Tabelle ergänzen
+17. Datenbank-Verbindung schließen
 
 Die Daten aus der API können komfortabel über den Standard-JSON-Parser von Golang ausgelesen werden. Eine resultierende Daten-Struktur ist z.B. folgende:
 ```go
