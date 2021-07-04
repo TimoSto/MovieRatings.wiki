@@ -101,6 +101,8 @@ Die Überführung der Daten der APIs in die Datenbank erfolgt über das Programm
 
 Die Daten aus der API können komfortabel über den Standard-JSON-Parser von Golang ausgelesen werden. Eine resultierende Daten-Struktur ist z.B. folgende:
 ```go
+package apiClient
+
 type Movie struct {
 	ID                   int       `json:id`
 	Title                string    `json:title`
@@ -161,6 +163,8 @@ Abgesehen vom einfachen Lesen der JSON-Response von der API werden in den String
 
 Für die Interaktion mit einer MySQL-Datenbank benötigt Golang spezielle Datentypen, welche einen nicht vorhandenen Wert (NULL-Wert) händeln können. Deshalb müssen separate MySQL-Strukturen definiert werden:
 ```go
+package sqlClient
+
 type Movie struct {
 	ID          int             `json:id`
 	Title       sql.NullString  `json:title`
