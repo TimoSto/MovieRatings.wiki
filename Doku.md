@@ -179,7 +179,7 @@ order by mwp2.popularity desc limit 0,1)
 group by weekNr, p.gender
 order by weekNr, p.gender
 ```
-Das erstellte Dashboard soll immer nur die Daten zu der Woche anzeigen, die in der Sidebar ausgewählt ist. Die Auswahl-Liste in der Sidebar wird über eine Abfrage, nennen wir sie mal `covid`, befüllt. Damit die anderen Diagramme und Visuals auch nur die Daten mit dieser Wochennummer anzeigen, muss zum einen ein globaler Filter für die aktuell ausgewählte Kalenderwoche angelegt werden. Zum anderen muss man PowerBI auch mitteilen, dass das weekNr-Attribut der jeweiligen Abfrage mit den weekNr-Attribut der `covid`-Abfrage korrespondiert.
+Das erstellte Dashboard soll immer nur die Daten zu der Woche anzeigen, die in der Sidebar ausgewählt ist. Die Auswahl-Liste in der Sidebar wird über eine Abfrage, nennen wir sie mal `covid`, befüllt. Damit die anderen Diagramme und Visuals auch nur die Daten mit dieser Wochennummer anzeigen, muss zum einen ein globaler Filter für die aktuell ausgewählte Kalenderwoche angelegt werden. Zum anderen muss man PowerBI auch mitteilen, dass das weekNr-Attribut der jeweiligen Abfrage mit den weekNr-Attribut der `covid`-Abfrage korrespondiert. Das kann man relativ einfach über die "Modell"-Ansicht in PowerBI erreichen.
 <a name="Design"/>
 
 ## Design-Entscheidungen
