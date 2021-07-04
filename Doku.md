@@ -73,7 +73,7 @@ Beliebte Personen: `https://api.themoviedb.org/3/trending/person/week?api_key=<A
 
 ### Datenbank
 Die APIs liefern immer nur die aktuellen Zahlen und Werte. Deshalb musste über den Projektzeitraum eine Datenbank aufgebaut werden, aus welcher die Daten ins PowerBI-Dashboard geladen werden können. Aus dem einfachen Grund, dass alle Projektmitglieder in der Berufsschule schon Erfahrungen damit gesammelt haben, wurde sich für eine MySQL-Datenbank entschieden. Die entworfene und verwendete Datenbank entspricht folgendem ERD:
-![](https://github.com/TimoSto/MovieRatings/blob/main/database/erd.png)
+![](https://github.com/TimoSto/MovieRatings/blob/main/database/erd3.png)
 
 Die Datenbank kann lokal aufgesetzt werden, indem die Skripte `database/STARTUP_DB.sql` und `database/CREATE_DB.sql` z.B. im Kontext einer MySQL-Workbench ausgeführt werden.
 
