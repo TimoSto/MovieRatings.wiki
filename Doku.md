@@ -154,6 +154,7 @@ Für das Bauen der Anwendungen benötigt man eine installierte Golang-Version (a
 2. Startet einen dummy-Container aus diesem Image
 3. Kopiert die Dateien aus dem Container auf die lokale Festplatte (ins out-Verzeichnis)
 4. Stoppt und löscht den dummy-Container  
+
 Dies ist aber nur relevant, sobald Änderungen an dem Quellcode in `SaveTrendsToDB` vorgenommen wurden.
 
 <a name="DashboardDaten"/>
@@ -182,4 +183,4 @@ Das erstellte Dashboard soll immer nur die Daten zu der Woche anzeigen, die in d
 <a name="Design"/>
 
 ## Design-Entscheidungen
-Beim Design des Dashboards wurde sich in gewissem Maße an gängigen Standards der Webentwicklung orientiert, auch wenn diese natürlich nicht 1:1 auf PowerBI übertragen werden können. Die persistente Tab-Bar sowie die Sidebar geben einen guten Überblick darüber, wo man sich gerade befindet und welche Information die angezeigten Daten enthalten.
+Beim Design des Dashboards wurde sich in gewissem Maße an gängigen Standards der Webentwicklung orientiert, auch wenn diese natürlich nicht 1:1 auf PowerBI übertragen werden können. Die persistente Tab-Bar sowie die Sidebar geben einen guten Überblick darüber, wo man sich gerade befindet und welche Information die angezeigten Daten enthalten.  
