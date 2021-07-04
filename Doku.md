@@ -119,7 +119,44 @@ type Movie struct {
 	WatchProviders       ProviderResultSetDE
 }
 ```
-Die Typen `Genre`, `Country`, `PersonJob` und `ProviderResultSetDE` sind dabei ähnlich aufgebaute eigens definierte Strukturen. Die Attribute `Cast`, `Crew`und `WatchProviders` haben keinen JSON-Bezeichner, da diese nicht direkt aus dem API-Movie-Objekt kommen, sondern aus separaten API-Requests, und dann im Nachhinein befüllt werden.
+Die Typen `Genre`, `Country`, `PersonJob` und `ProviderResultSetDE` sind dabei ähnlich aufgebaute eigens definierte Strukturen. Die Attribute `Cast`, `Crew`und `WatchProviders` haben keinen JSON-Bezeichner, da diese nicht direkt aus dem API-Movie-Objekt kommen, sondern aus separaten API-Requests, und dann im Nachhinein befüllt werden.  
+
+Die Funktion, um genauere Informationen zu einem Film abzurufen, sieht dann wie folgt aus:  
+```go
+func(client *APIClient)GetMovieByID(id int) Movie {
+	resp, err := http.Get(fmt.Sprintf("https://api.themoviedb.org/3/movie/%v?api_key=%v", id, client.APIKey))
+	if err != nil {
+		panic(err)
+	}
+	res, err := ioutil.ReadAll(resp.Body)
+	if err != nil {
+		panic(err)
+	}
+	var movie Movie
+	err = json.Unmarshal(res, &movie)
+	if err != nil {
+		panic(err)
+	}
+	movie.Title = strings.Replace(movie.Title, "'","\\'", -1)
+	movie.Overview = strings.Replace(movie.Overview, "'","\\'", -1)
+	movie.Tagline = strings.Replace(movie.Tagline, "'","\\'", -1)
+	credits := client.GetCreditsForMovie(movie.ID)
+	if len(credits.Crew) > 8 {
+		movie.Crew = credits.Crew[:8]
+	} else {
+		movie.Crew = credits.Crew
+	}
+	if len(credits.Cast) > 8 {
+		movie.Cast = credits.Cast[:8]
+	} else {
+		movie.Cast = credits.Cast
+	}
+	providers := client.GetStreamingProvidersForMovie(movie.ID)
+	movie.WatchProviders = providers
+	return movie
+}
+```
+Abgesehen vom einfachen Lesen der JSON-Response von der API werden in den String-Attributen die einfachen Anführungszeichen durch ein `\\'` ersetzt, damit es später nicht zu Konflikten mit den Anführungszeichen in den SQL-Befehlen kommt. Cast, Crew und Provider werden wie oben schon erwähnt über separate Funktionen gefüllt. Bei dem Cast und der Crew wird sich jeweils auf die ersten acht Personen beschränkt, da der Datenbestand sonst viel zu groß werden würde.
 
 Für die Interaktion mit einer MySQL-Datenbank benötigt Golang spezielle Datentypen, welche einen nicht vorhandenen Wert (NULL-Wert) händeln können. Deshalb müssen separate MySQL-Strukturen definiert werden:
 ```go
@@ -139,7 +176,54 @@ type Movie struct {
 ```
 Die `id` ist ein normaler Integer, da dieser Wert der Primärschlüssel der Movies-Tabelle ist und dementsprechend nicht NULL sein kann.  
 
-In Golang können die Daten von der API-Struktur leicht in die MySQL-Strukturen überführt werden. Für den Fall, dass jemand an den Prozessen genauer interessiert ist, wurde der Quellcode in `saveTrendsToDB` an den wichtigen Stellen mit beschreibenden Kommentaren versehen.
+In Golang können die Daten von der API-Struktur leicht in die MySQL-Strukturen überführt werden. Für den Fall, dass jemand an den Prozessen genauer interessiert ist, wurde der Quellcode in `saveTrendsToDB` an den wichtigen Stellen mit beschreibenden Kommentaren versehen.  
+
+Die Funktion, welche ein Movie-Objekt der API in MySQL speichert, sieht folgendermaßen aus:
+```go
+func(client *SQLClient)CreateMovieEntry(movie apiClient.Movie) {
+	//Eintrag für Film in SQL-DB hinzufügen
+	fmt.Println("Create MovieEntry "+movie.Title)
+	sqlstr := fmt.Sprintf("INSERT INTO Movies(id, title, overview, popularity, releaseDate, posterPath, voteCount, voteAvg, revenue, runtime, tagline) VALUES(%v,'%v','%v',%v,'%v','%v',%v, %v,'%v', %v, '%v')",movie.ID, movie.Title, movie.Overview, movie.Popularity, movie.Release_Date, movie.Poster_Path, movie.Vote_Count, movie.Vote_Average, movie.Revenue, movie.Runtime, movie.Tagline)
+	_, err := client.Exec(sqlstr)
+	if err != nil {
+		panic(err)
+	}
+	for _,genre := range movie.Genres {
+
+		client.CreateMovieGenreEntry(movie.ID, genre.ID)
+	}
+	for _,country := range movie.Production_countries {
+
+		client.CreateMovieCountryEntry(movie.ID, country.ISO_3166_1)
+	}
+	for i,person := range movie.Cast {
+		if i > 5 {
+			break
+		}
+		client.CreateMoviePersonEntry(movie.ID, person.ID, "Actor_"+person.Character)
+	}
+	for i,person := range movie.Crew {
+		if i > 5 {
+			break
+		}
+
+		client.CreateMoviePersonEntry(movie.ID, person.ID, person.Job)
+	}
+	for _,provider := range movie.WatchProviders.Buy {
+
+		client.CreateMovieProviderEntry(movie.ID, provider.Provider_id, "buy")
+	}
+	for _,provider := range movie.WatchProviders.Rent {
+
+		client.CreateMovieProviderEntry(movie.ID, provider.Provider_id, "rent")
+	}
+	for _,provider := range movie.WatchProviders.Flatrate {
+
+		client.CreateMovieProviderEntry(movie.ID, provider.Provider_id, "flat")
+	}
+}
+```
+In den Funktionen `CreateMovieGenreEntry(movieId int, genreId int)` wird natürlich zunächst überprüft, ob es den zugehörigen Eintrag in der `Genres`-Tabelle schon gibt und dieser wird dann ggf. ergänzt. Diese Funktion wird auch nur aufgerufen, wenn es die angegebene `movieId` noch nicht gibt. Ansonsten wird die Funktion `ÙpdateMovieEntry(movie apiClient.Movie, sqlmovie Movie)` aufgerufen.  
 
 Dieses Programm aktualisiert natürlich nur die Datenbank, die auf dem ausführenden Rechner läuft. Um trotzdem für alle Projektmitglieder einen gleichen Stand sicherzustellen, loggt `SaveTrendsOfWeek.exe` alle SQL-Befehle, welche es gegen die Datenbank ausführt, in der Daten `database/FILLDB.sql`. Das bedeutet, wenn man die Datenbank neu aufsetzt und dieses Skript ausführt, hat man wieder denselben Datenbestand, wie zuvor.  
 
