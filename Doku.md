@@ -224,7 +224,7 @@ func(client *SQLClient)CreateMovieEntry(movie apiClient.Movie) {
 	}
 }
 ```
-In den Funktionen `CreateMovieGenreEntry(movieId int, genreId int)` wird natürlich zunächst überprüft, ob es den zugehörigen Eintrag in der `Genres`-Tabelle schon gibt und dieser wird dann ggf. ergänzt. Diese Funktion wird auch nur aufgerufen, wenn es die angegebene `movieId` noch nicht gibt. Ansonsten wird die Funktion `ÙpdateMovieEntry(movie apiClient.Movie, sqlmovie Movie)` aufgerufen.  
+In den Funktionen `CreateMovieGenreEntry(movieId int, genreId int)` usw. wird natürlich zunächst überprüft, ob es den zugehörigen Eintrag in der `Genres`-Tabelle schon gibt und dieser wird dann ggf. ergänzt. Diese Funktion wird auch nur aufgerufen, wenn es die angegebene `movieId` noch nicht gibt. Ansonsten wird die Funktion `ÙpdateMovieEntry(movie apiClient.Movie, sqlmovie Movie)` aufgerufen.  
 
 Dieses Programm aktualisiert natürlich nur die Datenbank, die auf dem ausführenden Rechner läuft. Um trotzdem für alle Projektmitglieder einen gleichen Stand sicherzustellen, loggt `SaveTrendsOfWeek.exe` alle SQL-Befehle, welche es gegen die Datenbank ausführt, in der Daten `database/FILLDB.sql`. Das bedeutet, wenn man die Datenbank neu aufsetzt und dieses Skript ausführt, hat man wieder denselben Datenbestand, wie zuvor.  
 
