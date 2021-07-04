@@ -153,7 +153,7 @@ Für das Bauen der Anwendungen benötigt man eine installierte Golang-Version (a
 1. Baut ein Docker-Image, in welchem bereits die gebauten EXE-Dateien liegen
 2. Startet einen dummy-Container aus diesem Image
 3. Kopiert die Dateien aus dem Container auf die lokale Festplatte (ins out-Verzeichnis)
-4. Stoppt und löscht den dummy-Container
+4. Stoppt und löscht den dummy-Container  
 Dies ist aber nur relevant, sobald Änderungen an dem Quellcode in `SaveTrendsToDB` vorgenommen wurden.
 
 <a name="DashboardDaten"/>
