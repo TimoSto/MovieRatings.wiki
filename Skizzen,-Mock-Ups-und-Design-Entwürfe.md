@@ -1,3 +1,12 @@
+# Vorgehen bei Design-Entwürfen und Design-Entscheidungen
+Um die große Auswahl an Daten die uns zur Verfügung standen möglichst gut zu strukturieren, haben wir uns bereits am Anfang für ein System mit verschiedenen Reitern entschieden, die jeweils einen Aspekt genauer beleuchten sollen. Je Reiter sind wir dabei einen immer ähnlichen Prozess durchlaufen, in dem das Design schrittweise aufgebaut und verfeinert wurde. Zu Anfang wurden Ideen gesammelt, welche Art von Informationen durch eine Abfrage dargestellt werden könnten und wie sich diese untereinander kombinieren ließen. Das vorangestellte Ziel war dabei ein Brainstorming durchzuführen und möglichst viele Einfälle zu sammeln, die im zweiten Schritt mit den anderen Teammitgliedern diskutiert und weiter verfeinert wurden. Die Entscheidung welche Ideen letztendlich verwendet werden sollten wurde also zusammen getroffen. Anschließend wurden die entsprechenden Abfragen geschrieben und geeignete Arten der Darstellung gesucht, die in ihrer Kombination den gesamten Reiter bilden. Die Möglichkeit zu kleineren Anpassungen wurde während des weiteren Vorgehens stets offen gelassen, was beispielsweise an dem Farbschema zu sehen ist, dass über die Zeit immer wieder angepasst wurde.
 # Skizzen zu einzelnen Reitern
+### Reiter: Übersicht
+Erster Entwurf für eine Startseite (dem, was jetzt die Übersicht ist). Die Daten sollen möglichst allgemein gehalten werden und greifen hauptsächlich die grundsätzlichen Daten von dem beliebtesten Film ab, also dessen Bewertung, die Geschlechterverteilung bei beteiligten Akteuren etc.
+
 ![](https://github.com/TimoSto/MovieRatings/blob/main/images/Entwurf_Overview.jpeg)
+
+### Reiter: Cast/ Crew
+Erste Einfälle zu einem Reiter, der sich auf Informationen über Schauspieler, beziehungsweise alle an einem Film/ einer Serie beteiligten Akteure bezieht. Hierbei könnte auf die Geschlechterverteilung bei Filmen eingegangen werden, also wie viele beispielsweise wie viele Frauen im Verhältnis an Filmen beteiligt sind, aber auch eine Aufteilung nach Altersgruppen oder das anzeigen der aktuell beliebtesten Schauspieler ist möglich.
+
 ![](https://github.com/TimoSto/MovieRatings/blob/main/images/Entwurf_Gender.jpeg)
