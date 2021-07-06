@@ -1,4 +1,4 @@
-# Erste Idee: Eigene Anwendung
+# Eigene Anwendung
 Die erste Idee, die wir hatten, war es, eine eigene Anwendung zur Visualisierung der Daten zu entwickeln. Ein Webserver sollte die Daten aus der Datenbank laden und dann eine HTML-Seite mit dem entsprechenden Inhalt ausliefern. Dazu wurden auch schon Designentwürfe entwickelt:  
 ![](https://github.com/TimoSto/MovieRatings/blob/main/images/skizze1.jpg)  
 
