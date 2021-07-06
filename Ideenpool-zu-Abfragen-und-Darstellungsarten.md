@@ -14,7 +14,8 @@
 
 ## Möglichkeiten zur Darstellung der Daten
 
-Corona-Zahlen: Balken-/Liniendiagramm? 
+Corona-Zahlen: Balken-/Liniendiagramm?
+ 
 Update: Hat sich in der Seitenliste als zu groß herausgestellt. Um die Übersicht zu wahren beschränken wir die Darstellung auf konkrete Zahlen.
 
 Popularität der Genres (TV/Movie) in jeder Woche: Balkendiagramm
