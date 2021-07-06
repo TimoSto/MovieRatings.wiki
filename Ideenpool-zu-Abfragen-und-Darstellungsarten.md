@@ -11,3 +11,20 @@
 * Durchschnittliche Laufzeit und durchschnittlicher Gewinn der Filme nach Alter (Wochen-Selektion wird außer acht gelassen)
 
 * Durchschnittliche Episodenzahl/Staffelzahl der Serien nach Alter (Woche außer Acht)
+
+## Möglichkeiten zur Darstellung der Daten
+
+Corona-Zahlen: Balken-/Liniendiagramm? 
+Update: Hat sich in der Seitenliste als zu groß herausgestellt. Um die Übersicht zu wahren beschränken wir die Darstellung auf konkrete Zahlen.
+
+Popularität der Genres (TV/Movie) in jeder Woche: Balkendiagramm
+
+Produktionsländer der Trends in jeder Woche: 
+
+Streamingprovider der aktuellen Trends: Kuchendiagramm (?)
+
+Cast der aktuellen Trends (wonach ggf. kategorisieren?): 
+
+Personen-Trends pro Woche:
+
+Filme der Personen in den Personen-Trends:
