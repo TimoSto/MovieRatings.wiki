@@ -1,4 +1,4 @@
-# Ideen welche der gespeicherten Daten innerhalb von Grafiken oder Seiten miteinander verknüpft werden können
+## Ideen welche der gespeicherten Daten innerhalb von Grafiken oder Seiten miteinander verknüpft werden könnten
 * Bewertung der Besetzung eines Filmes, indem dessen Erfahrung, übliche Bewertungen usw. usw. mit Anzahl und Quote der Bewertungen in Verbindung gebracht werden
 * Bei den Filmen und Serien die innerhalb des Zeitraums seitdem die Datenbank gefüllt wurde bis zum jetzigen erschienen sind könnte man die Anzahl der Aufrufe, Anzahl und Quote der Bewertungen und Ähnliches im Verlauf seit Einführung aufzeigen
 * Bezogen auf einzelne Personen eine Zusammenführung der Gesamtzahl von Filmen in denen diese vorgekommen ist, eine Genre-Verteilung dieser Filme, die durchschnittliche Bewertung der Filme sowie eine eventuelle Beteiligung an den aktuellen TOP 100, vielleicht auch im Zeitverlauf (d.h. wie oft er in den letzten Wochen durch einen Film in den TOP 100 vertreten war)
