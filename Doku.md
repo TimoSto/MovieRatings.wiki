@@ -239,7 +239,7 @@ Was dabei passiert, ist eigentlich nur, dass sämtliche Spalten aus den Tabellen
 
 ### Bauen der Anwendungen
 Für das Bauen der Anwendungen benötigt man eine installierte Golang-Version (am besten v1.16). Alternativ kann auch die `build.bat` verwendet werden, um die beiden Programme zu kompilieren. Was diese macht, ist im Prinzip ganz einfach:
-1. Baut ein Docker-Image, in welchem bereits die gebauten EXE-Dateien liegen
+1. Baut ein (Linux-)Docker-Image, in welchem bereits die gebauten EXE-Dateien liegen
 2. Startet einen dummy-Container aus diesem Image
 3. Kopiert die Dateien aus dem Container auf die lokale Festplatte (ins out-Verzeichnis)
 4. Stoppt und löscht den dummy-Container  
