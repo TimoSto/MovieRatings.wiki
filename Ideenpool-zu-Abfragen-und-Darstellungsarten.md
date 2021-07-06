@@ -14,18 +14,16 @@
 
 ## Möglichkeiten zur Darstellung der Daten
 
-Corona-Zahlen: Balken-/Liniendiagramm?
- 
+* **Corona-Zahlen**: Balken-/Liniendiagramm?  
 Update: Hat sich in der Seitenliste als zu groß herausgestellt. Um die Übersicht zu wahren beschränken wir die Darstellung auf konkrete Zahlen.
 
-Popularität der Genres (TV/Movie) in jeder Woche: Balkendiagramm
-
-Produktionsländer der Trends in jeder Woche: 
-
-Streamingprovider der aktuellen Trends: Kuchendiagramm (?)
-
-Cast der aktuellen Trends (wonach ggf. kategorisieren?): 
-
-Personen-Trends pro Woche:
-
-Filme der Personen in den Personen-Trends:
+* **Überblick**: Der beliebteste Film und die beliebteste Serie sollten ausgeschrieben werden. Kann die Bewertung in Form von Sternen dargestellt werden
+Update: Nein, ist mit dem aktuellen Stand nicht möglich. Die Bewertung sollte als Zahl ausgeschrieben werden.
+* **Genre**: Balkendiagramm? Es besteht die Überlegung die Anzahl der Genres die noch angezeigt werden etwas zu verkürzen. 
+Update: Wir belassen es dabei alle verfügbaren Genres anzuzeigen, um eine vollständige Übersicht zu bieten.
+* **Herkunft**: Kreisdiagramm? Nach ersten Versuchen hat sich das Kreisdiagramm als zu unübersichtlich herausgestellt, da die Anzahl der Länder zu noch ist. Hinzu kommt ein daraus resultierender Bruch im Farbschema, um die einzelne Bereiche innerhalb des Diagramms überhaupt noch unterscheiden zu können. Stattdessen nehmen wir eine Karte, auf der einzelne Länder angeklickt werden können und zeigen ergänzende Informationen in einer Tabelle daneben.
+* **Cast/Crew**: Dadurch, dass hier nur drei Kategorien bei den Geschlechtern vorhanden sind bietet sich hier das Kuchendiagramm an. Eine Übersicht der Altersgruppen könnte ebenfalls in einem Säulendiagramm angezeigt werden.
+* **Anbieter**: Kreisdiagramm für die Unterscheidung nach kostenlosen und im Tarif enthaltenen Filmen. Balkendiagramme für die Verteilung der Filme und Serien auf Anbieter(Provider) bzw. Networks
+* **Datum**: Balkendiagramm für die Übersicht von Veröffentlichungen nach Wochentag. Sollte für die beliebtesten Filme nach deren Alter eine Tabelle genutzt werden? 
+Update: Anstelle einer Tabelle nutzen wir Überschriften zur Strukturierung der jeweils beliebtesten Filme
+* **Zeitverlauf**: Für alle Informationen dieses Reiters bietet sich das Liniendiagramm an.
