@@ -1,8 +1,8 @@
 # Dokumentation des Media-Entertainment-Dashboards
 ## Inhalt
 * [Motivation und Gruppenorganisation](#MuG)  
-  * [Motivation für das Thema MediaEntertainment](#Motivation für das Thema MediaEntertainment)  
-  * [Organisation innerhalb der Gruppe](#Organisation innerhalb der Gruppe)
+  * [Motivation für das Thema MediaEntertainment](#MfdTME)  
+  * [Organisation innerhalb der Gruppe](#OidG)
 * [Datenquellen](#Datenquellen)  
   * [Covid-Zahlen](#Covid)  
   * [Film- und Serientrends](#TMDb)  
@@ -11,16 +11,19 @@
     * [Bauen der Anwendung](#Build)
 * [Überführung der Daten in ein Dashboard](#DashboardDaten) 
 * [Designentscheidungen](#Design) 
-<a name="Datenquellen"/>
 
-## Motivation und Gruppenorganisation
 <a name="MuG"/>
+## Motivation und Gruppenorganisation
 
+<a name="MfdTME"/>
 ### Motivation für das Thema MediaEntertainment
 
+
+<a name="OidG"/>
 ### Organisation innerhalb der Gruppe
 
 
+<a name="Datenquellen"/>
 ## Datenquellen
 <a name="Covid"/>
 
