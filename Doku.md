@@ -236,7 +236,7 @@ Damit hat sich über den Projektverlauf aber ein Problem ergeben: Die Datenbank 
 
 Was dabei passiert, ist eigentlich nur, dass sämtliche Spalten aus den Tabellen nach und nach ins Programm geladen und von diesem in SQL-INSERT-Statements überführt werden. Dabei musste natürlich darauf geachtet werden, dass die referenzielle Integrität nicht verletzt wird (z.B.: MovieGenre-Tabelle kann nicht vor der Movies-Tabelle gefüllt werden). Dieses Programm wird seit dem Ausfall der Covid-API auch für die Hinterlegung der Covid-Zahlen verwendet (s.o.).
 
-Die Zugangsdaten zur MySQL-DAtenbank können in der `config.json` konfiguriert werden.
+Die Zugangsdaten zur MySQL-Datenbank bzw. dem MySQL-Server können in der `config.json` konfiguriert werden.
 <a name="Build"/>
 
 ### Bauen der Anwendungen
