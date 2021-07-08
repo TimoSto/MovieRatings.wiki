@@ -1,6 +1,6 @@
 # Dokumentation des Media-Entertainment-Dashboards
 ## Inhalt
-* [Motivation und Gruppenorganisation](#Motivation und Gruppenorganisation)  
+* [Motivation und Gruppenorganisation](#MuG)  
   * [Motivation für das Thema MediaEntertainment](#Motivation für das Thema MediaEntertainment)  
   * [Organisation innerhalb der Gruppe](#Organisation innerhalb der Gruppe)
 * [Datenquellen](#Datenquellen)  
@@ -14,7 +14,7 @@
 <a name="Datenquellen"/>
 
 ## Motivation und Gruppenorganisation
-<a name="Motivation und Gruppenorganisation"/>
+<a name="MuG"/>
 
 ### Motivation für das Thema MediaEntertainment
 
