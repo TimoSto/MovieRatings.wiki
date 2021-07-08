@@ -1,5 +1,8 @@
 # Dokumentation des Media-Entertainment-Dashboards
 ## Inhalt
+* [Motivation und Gruppenorganisation](#Motivation und Gruppenorganisation)  
+  * [Motivation für das Thema MediaEntertainment](#Motivation für das Thema MediaEntertainment)  
+  * [Organisation innerhalb der Gruppe](#Organisation innerhalb der Gruppe)
 * [Datenquellen](#Datenquellen)  
   * [Covid-Zahlen](#Covid)  
   * [Film- und Serientrends](#TMDb)  
