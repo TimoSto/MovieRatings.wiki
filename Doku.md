@@ -19,6 +19,8 @@
 <a name="MfdTME"/>
 
 ### Motivation für das Thema MediaEntertainment
+Unsere Gruppe hatte sich durch das gemeinsame Interesse an Filmen und Serien zusammengefunden, da wir alle fünf schon viel Zeit damit vor dem Bildschirm verbracht und eine gewisse Leidenschaft darin entdeckt haben. Gerade durch Corona hat dieses „Hobby“ einen neuen, höheren Stellenwert bekommen, da viele sonstige Freizeitaktivitäten wegfielen.
+Weil wir nicht die einzigen Betroffenen der Pandemie sind, lag die Vermutung nahe, dass gerade jetzt viele Menschen eine Menge Zeit mit dem Gucken von Serien und Filmen verbringen. Zudem lassen sich viele verschiedene (Nutzer-)Daten dazu erfassen. Deswegen war unser ursprünglicher Gedanke, die API von Netflix zu verwenden, denn dieser Streaming-Dienst ist bekannt dafür, dass er eine hohe Menge an Daten erfasst und auch sehr viel mit diesen arbeitet. Es hat sich aber herausgestellt, dass diese API nicht öffentlich zugänglich ist. Infolgedessen haben wir uns ein wenig umorientiert und die allgemeinere API von „The Movie Database“ verwendet. Zudem wollten wir den Corona-Aspekt nicht vernachlässigen und haben auch hier mit einer weiteren API eine geeignete Möglichkeit gefunden, zumindest die grundlegenden Zahlen in unser Dashboard einbinden zu können. Somit war die Grundlage unserer Gruppenarbeit geschaffen.
 
 
 <a name="OidG"/>
