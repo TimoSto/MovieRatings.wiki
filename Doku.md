@@ -10,6 +10,13 @@
 * [Designentscheidungen](#Design) 
 <a name="Datenquellen"/>
 
+## Motivation und Gruppenorganisation
+
+### Motivation für das Thema MediaEntertainment
+
+### Organisation innerhalb der Gruppe
+
+
 ## Datenquellen
 <a name="Covid"/>
 
