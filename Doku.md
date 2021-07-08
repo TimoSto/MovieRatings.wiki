@@ -14,6 +14,7 @@
 <a name="Datenquellen"/>
 
 ## Motivation und Gruppenorganisation
+<a name="Motivation und Gruppenorganisation"/>
 
 ### Motivation für das Thema MediaEntertainment
 
