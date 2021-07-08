@@ -13,17 +13,21 @@
 * [Designentscheidungen](#Design) 
 
 <a name="MuG"/>
+
 ## Motivation und Gruppenorganisation
 
 <a name="MfdTME"/>
+
 ### Motivation für das Thema MediaEntertainment
 
 
 <a name="OidG"/>
+
 ### Organisation innerhalb der Gruppe
 
 
 <a name="Datenquellen"/>
+
 ## Datenquellen
 <a name="Covid"/>
 
