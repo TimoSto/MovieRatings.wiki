@@ -207,7 +207,7 @@ type Movie struct {
 ```
 Die `id` ist ein normaler Integer, da dieser Wert der Primärschlüssel der Movies-Tabelle ist und dementsprechend nicht NULL sein kann.  
 
-In Golang können die Daten von der API-Struktur leicht in die MySQL-Strukturen überführt werden. Für den Fall, dass jemand an den Prozessen genauer interessiert ist, wurde der Quellcode in `saveTrendsToDB` an den wichtigen Stellen mit beschreibenden Kommentaren versehen.  
+In Golang können die Daten von der API-Struktur leicht in die MySQL-Strukturen überführt werden. Für den Fall, dass jemand an den Prozessen genauer interessiert ist, wurde der Quellcode in `saveTrendsToDB` mit sprechenden Funktionsnamen und Kommentaren versehen.  
 
 Die Funktion, welche ein Movie-Objekt der API in MySQL speichert, sieht folgendermaßen aus:
 ```go
